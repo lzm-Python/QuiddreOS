@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Quiddre OS 手机桌面</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+:root{
+  --bg:#04050b;
+  --v:#9243f6;
+  --c:#18e9ff;
+  --text:#e9eefc;
+  --muted:#7d8aa8;
+  --glass:rgba(16,18,34,.72);
+  --glass2:rgba(14,16,30,.9);
+  --stroke:rgba(146,67,246,.22);
+  --stroke2:rgba(24,233,255,.16);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;}
+body{
+  background:radial-gradient(1200px 900px at 50% 30%,#0a0d1a 0%,#04050b 60%,#010204 100%);
+  color:var(--text);font-family:"Inter","Noto Sans SC",system-ui,-apple-system,"Microsoft YaHei",sans-serif;
+  display:flex;align-items:center;justify-content:center;gap:56px;overflow:hidden;user-select:none;
+}
+/* ===== 舞台说明 ===== */
+.stage-note{max-width:300px;color:#6d7996;font-size:13px;line-height:2;}
+.stage-note h1{font-size:15px;letter-spacing:5px;color:#cdd8f2;font-weight:500;margin-bottom:18px;}
+.stage-note b{color:#a9b7d8;font-weight:500;}
+.stage-note .k{display:block;margin-bottom:10px;}
+@media (max-width:900px){.stage-note{display:none;}}
+
+/* ===== 手机 ===== */
+.phone{
+  position:relative;width:390px;height:844px;border-radius:38px;overflow:hidden;
+  background:var(--bg);border:1px solid rgba(146,67,246,.18);
+  box-shadow:0 40px 120px rgba(0,0,0,.8),0 0 80px rgba(90,40,180,.12);
+}
+@media (max-width:900px){
+  body{display:block;}
+  .phone{width:100vw;height:100vh;height:100dvh;border-radius:0;border:none;}
+}
+/* 背景 */
+.bg{position:absolute;inset:0;background:radial-gradient(560px 560px at 50% 62%,#121733 0%,#080b18 48%,#04050b 78%);}
+.bg .grid{position:absolute;inset:0;opacity:.05;
+  background-image:linear-gradient(rgba(160,190,255,.6) 1px,transparent 1px),linear-gradient(90deg,rgba(160,190,255,.6) 1px,transparent 1px);
+  background-size:44px 44px;mask-image:radial-gradient(circle at 50% 58%,#000 0%,transparent 72%);}
+.bg .stars{position:absolute;inset:0;opacity:.55;
+  background-image:
+   radial-gradient(1.4px 1.4px at 14% 18%,rgba(210,225,255,.9),transparent),
+   radial-gradient(1.2px 1.2px at 74% 12%,rgba(210,225,255,.7),transparent),
+   radial-gradient(1.5px 1.5px at 62% 74%,rgba(190,215,255,.75),transparent),
+   radial-gradient(1.1px 1.1px at 26% 84%,rgba(210,225,255,.6),transparent),
+   radial-gradient(1.3px 1.3px at 88% 46%,rgba(210,225,255,.65),transparent),
+   radial-gradient(1px 1px at 42% 8%,rgba(210,225,255,.55),transparent);}
+.bg .aurora{position:absolute;left:50%;top:60%;width:420px;height:420px;transform:translate(-50%,-50%);
+  background:radial-gradient(circle,rgba(146,67,246,.16),rgba(24,233,255,.06) 45%,transparent 70%);
+  filter:blur(10px);animation:breathe 7s ease-in-out infinite;}
+@keyframes breathe{50%{transform:translate(-50%,-50%) scale(1.12);opacity:.7;}}
+
+/* ===== 顶部刻度轨 ===== */
+.railbar{position:absolute;top:0;left:0;right:0;height:52px;display:flex;align-items:center;gap:10px;
+  padding:0 22px;z-index:60;cursor:pointer;}
+.railbar .node{width:5px;height:5px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c);flex:0 0 5px;}
+.railbar .plate{font-size:8.5px;letter-spacing:3.4px;color:rgba(170,185,220,.5);white-space:nowrap;}
+.railbar .line{flex:1;height:1px;position:relative;background:linear-gradient(90deg,rgba(146,67,246,.5),rgba(146,67,246,.05));}
+.railbar .line::after{content:"";position:absolute;inset:-3px 0;opacity:.45;
+  background:repeating-linear-gradient(90deg,rgba(150,180,255,.45) 0 1px,transparent 1px 13px);}
+.railbar .batt{display:flex;gap:2px;align-items:flex-end;flex:0 0 auto;}
+.railbar .batt i{display:block;width:3px;height:9px;background:rgba(150,180,255,.16);border-radius:1px;}
+.railbar .batt i.on{background:linear-gradient(180deg,var(--c),var(--v));box-shadow:0 0 6px rgba(24,233,255,.6);}
+.railbar .clk{font-size:12.5px;letter-spacing:1px;color:#dbe4f7;font-variant-numeric:tabular-nums;flex:0 0 auto;}
+
+/* ===== 核心环 ===== */
+.core{position:absolute;left:50%;top:588px;width:150px;height:150px;margin:-75px 0 0 -75px;z-index:20;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;}
+.core .halo{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(146,67,246,.34);
+  box-shadow:0 0 90px rgba(120,50,230,.22),inset 0 0 70px rgba(120,50,230,.12);
+  transition:box-shadow .45s,border-color .45s,transform .45s;}
+.core .halo2{position:absolute;inset:16px;border-radius:50%;border:1px dashed rgba(24,233,255,.18);
+  animation:spin 40s linear infinite;}
+.core .hub{width:46px;height:46px;border-radius:50%;position:relative;
+  background:radial-gradient(circle at 38% 34%,rgba(190,240,255,.95),rgba(110,70,220,.75) 58%,rgba(16,14,34,.95));
+  border:1px solid rgba(180,230,255,.5);
+  box-shadow:0 0 30px rgba(146,67,246,.8),inset 0 0 16px rgba(190,235,255,.5);
+  transition:transform .3s,box-shadow .3s;}
+.core .hub::after{content:"";position:absolute;right:-5px;bottom:3px;width:17px;height:2.6px;
+  background:var(--c);transform:rotate(-32deg);border-radius:2px;box-shadow:0 0 10px var(--c);}
+.core .hintline{position:absolute;bottom:-24px;left:50%;transform:translateX(-50%);font-size:9.5px;
+  letter-spacing:2px;color:rgba(160,175,210,.42);white-space:nowrap;transition:opacity .3s;}
+.core.open .hintline{opacity:0;}
+.core.open .halo{transform:scale(1.24);border-color:rgba(24,233,255,.32);box-shadow:0 0 130px rgba(120,60,240,.34);}
+.core.open .hub{transform:scale(.86);}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* ===== 弧上应用节点 ===== */
+.orbit{position:absolute;left:50%;top:588px;width:0;height:0;z-index:22;}
+.oi{position:absolute;left:0;top:0;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;
+  background:var(--glass);border:1px solid var(--stroke);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:0 8px 24px rgba(0,0,0,.45),inset 0 0 18px rgba(146,67,246,.08);
+  opacity:0;transform:scale(.35);pointer-events:none;
+  transition:opacity .3s ease,transform .42s cubic-bezier(.22,1.25,.36,1),border-color .2s,background .2s;}
+.orbit.open .oi{opacity:1;pointer-events:auto;}
+.oi.on{background:rgba(146,67,246,.3);border-color:rgba(24,233,255,.5);}
+.oi svg{width:19px;height:19px;stroke:#cfe0ff;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
+.oi .nm{font-size:8.5px;letter-spacing:.4px;color:#9fb0d0;}
+
+/* 光轨 */
+.trail{position:absolute;height:1.4px;transform-origin:0 50%;pointer-events:none;z-index:21;
+  background:linear-gradient(90deg,rgba(24,233,255,.95),rgba(146,67,246,.4) 55%,transparent);
+  animation:shoot .5s ease-out forwards;}
+@keyframes shoot{from{opacity:1;transform:scaleX(.08);}to{opacity:0;transform:scaleX(1);}}
+
+/* ===== 拱形节点轨道 ===== */
+.dock{position:absolute;left:0;right:0;bottom:34px;height:96px;z-index:40;}
+.dock .arc{position:absolute;left:50%;bottom:6px;width:250px;height:96px;transform:translateX(-50%);
+  border-radius:125px 125px 0 0;border-top:1px solid rgba(146,67,246,.28);
+  border-left:1px solid rgba(146,67,246,.1);border-right:1px solid rgba(146,67,246,.1);}
+.dock .items{position:absolute;left:0;right:0;bottom:0;height:96px;display:flex;align-items:flex-end;justify-content:center;gap:20px;}
+.di{position:relative;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;background:radial-gradient(circle at 40% 32%,rgba(48,36,84,.95),rgba(9,10,22,.97));
+  border:1px solid rgba(146,67,246,.26);
+  transition:transform .24s cubic-bezier(.2,1.3,.36,1),box-shadow .24s,border-color .24s;}
+.di svg{width:18px;height:18px;stroke:#c3d2ee;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
+.di:hover,.di:active{transform:translateY(-8px) scale(1.08);border-color:rgba(24,233,255,.6);box-shadow:0 0 24px rgba(146,67,246,.5);}
+.di.mid{width:56px;height:56px;background:radial-gradient(circle at 40% 32%,rgba(146,67,246,.5),rgba(10,10,24,.96));
+  border-color:rgba(24,233,255,.4);box-shadow:0 0 32px rgba(146,67,246,.45);}
+.di.mid svg{width:22px;height:22px;stroke:#dff4ff;}
+.di .dot{position:absolute;bottom:-9px;left:50%;transform:translateX(-50%);width:3px;height:3px;border-radius:50%;
+  background:var(--c);opacity:0;transition:opacity .2s;box-shadow:0 0 6px var(--c);}
+.di.run .dot{opacity:1;}
+.dock .sel{position:absolute;bottom:-14px;left:50%;width:1px;height:6px;background:rgba(146,67,246,.4);transform:translateX(-50%);}
+
+/* ===== 通知：扫描 ===== */
+.scan{position:absolute;left:0;right:0;top:0;height:2px;z-index:95;opacity:0;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(24,233,255,.95),transparent);
+  box-shadow:0 0 24px rgba(24,233,255,.8);}
+.scan.go{animation:scanmove .9s cubic-bezier(.3,.8,.4,1) forwards;}
+@keyframes scanmove{0%{opacity:0;top:0;}12%{opacity:1;}100%{opacity:0;top:78%;}}
+.notif{position:absolute;inset:0;z-index:90;padding:78px 22px 0;
+  background:linear-gradient(180deg,rgba(4,5,11,.96),rgba(6,8,18,.86) 60%,transparent);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  opacity:0;pointer-events:none;transform:translateY(-14px);transition:.3s;}
+.notif.show{opacity:1;pointer-events:auto;transform:none;}
+.notif .hd{display:flex;align-items:center;gap:10px;margin-bottom:20px;}
+.notif .hd span{font-size:9px;letter-spacing:3.4px;color:rgba(170,185,220,.5);}
+.notif .hd .ln{flex:1;height:1px;background:linear-gradient(90deg,rgba(146,67,246,.42),transparent);}
+.nc{position:relative;padding:13px 15px 13px 17px;margin-bottom:11px;border-radius:13px;
+  background:var(--glass);border:1px solid var(--stroke);backdrop-filter:blur(14px);
+  opacity:0;transform:translateY(10px);transition:.34s cubic-bezier(.22,1.2,.36,1);}
+.notif.show .nc{opacity:1;transform:none;}
+.notif.show .nc:nth-child(3){transition-delay:.06s;}
+.notif.show .nc:nth-child(4){transition-delay:.12s;}
+.notif.show .nc:nth-child(5){transition-delay:.18s;}
+.nc::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:2px;border-radius:2px;
+  background:linear-gradient(180deg,var(--c),var(--v));box-shadow:0 0 10px rgba(24,233,255,.6);}
+.nc .t{font-size:11px;color:#9fb0d0;letter-spacing:.6px;margin-bottom:5px;}
+.nc .m{font-size:12.5px;color:#dde6f8;line-height:1.5;}
+
+/* ===== 应用窗口 ===== */
+.win{position:absolute;inset:0;z-index:100;background:var(--glass2);
+  backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);
+  transform-origin:50% 70%;transform:scale(.3);opacity:0;pointer-events:none;
+  transition:transform .34s cubic-bezier(.22,1.1,.36,1),opacity .24s;
+  display:flex;flex-direction:column;overflow:hidden;}
+.win.show{transform:none;opacity:1;pointer-events:auto;}
+.win::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;
+  background:conic-gradient(from var(--a,0deg),transparent 0 60%,rgba(24,233,255,.85) 76%,transparent 92%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;
+  animation:sweep 5s linear infinite;}
+@keyframes sweep{to{--a:360deg;}}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg;}
+.wbar{height:74px;flex:0 0 74px;display:flex;align-items:flex-end;justify-content:space-between;
+  padding:0 22px 14px;border-bottom:1px solid rgba(146,67,246,.12);}
+.wbar .wt{font-size:13px;letter-spacing:2px;color:#c2d1ea;display:flex;align-items:center;gap:10px;}
+.wbar .wt::before{content:"";width:3px;height:12px;border-radius:2px;
+  background:linear-gradient(180deg,var(--c),var(--v));box-shadow:0 0 8px rgba(24,233,255,.7);}
+.wbar .wc{width:26px;height:26px;border-radius:50%;border:1px solid rgba(146,67,246,.3);position:relative;cursor:pointer;}
+.wbar .wc::before,.wbar .wc::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:1.2px;background:#cfe3fb;border-radius:1px;}
+.wbar .wc::before{transform:translate(-50%,-50%) rotate(45deg);}
+.wbar .wc::after{transform:translate(-50%,-50%) rotate(-45deg);}
+.wbody{flex:1;overflow:auto;padding:22px;}
+.wbody::-webkit-scrollbar{width:0;}
+.wbody .lead{font-size:11px;letter-spacing:2.6px;color:rgba(160,175,210,.45);margin-bottom:18px;}
+.wbody .card{border:1px solid var(--stroke);border-radius:13px;padding:16px 18px;margin-bottom:11px;background:rgba(20,22,40,.5);}
+.wbody .card .k{font-size:13px;color:#d6e2f7;margin-bottom:6px;}
+.wbody .card .s{font-size:11.5px;color:var(--muted);line-height:1.7;}
+.wbody .bar{height:6px;border-radius:3px;background:rgba(255,255,255,.05);overflow:hidden;margin-top:12px;}
+.wbody .bar i{display:block;height:100%;width:42%;border-radius:3px;background:linear-gradient(90deg,var(--v),var(--c));box-shadow:0 0 12px rgba(24,233,255,.6);}
+/* 闸门开关 */
+.gate{width:40px;height:16px;border-radius:2px;background:rgba(255,255,255,.04);position:relative;
+  border:1px solid rgba(146,67,246,.2);flex:0 0 40px;cursor:pointer;}
+.gate::before{content:"";position:absolute;left:3px;right:3px;top:50%;height:1px;background:rgba(146,67,246,.22);}
+.gate::after{content:"";position:absolute;top:50%;left:5px;width:8px;height:8px;border-radius:1px;
+  background:#6f86a3;transform:translateY(-50%) rotate(45deg);transition:.26s;}
+.gate.on{background:rgba(24,233,255,.08);border-color:rgba(24,233,255,.42);}
+.gate.on::after{left:26px;background:var(--c);box-shadow:0 0 10px var(--c);}
+.srow{display:flex;align-items:center;justify-content:space-between;padding:14px 2px;border-bottom:1px solid rgba(146,67,246,.08);}
+
+/* ===== 全部应用：轨道矩阵 ===== */
+.allapps{position:absolute;inset:0;z-index:105;background:rgba(4,5,11,.97);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  opacity:0;pointer-events:none;transition:.3s;}
+.allapps.show{opacity:1;pointer-events:auto;}
+.allapps .center{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;
+  border-radius:50%;border:1px solid rgba(24,233,255,.45);cursor:pointer;
+  box-shadow:0 0 30px rgba(146,67,246,.5),inset 0 0 18px rgba(120,60,220,.35);}
+.allapps .center::after{content:"";position:absolute;inset:14px;border-radius:50%;
+  background:radial-gradient(circle,var(--c),rgba(146,67,246,.7));box-shadow:0 0 16px var(--c);}
+.guide{position:absolute;left:50%;top:50%;border-radius:50%;border:1px dashed rgba(146,67,246,.16);
+  transform:translate(-50%,-50%);}
+.guide.g1{width:186px;height:186px;animation:spin 34s linear infinite;}
+.guide.g2{width:296px;height:296px;animation:spin 52s linear infinite reverse;border-color:rgba(24,233,255,.1);}
+.guide.g3{width:406px;height:406px;animation:spin 74s linear infinite;border-color:rgba(146,67,246,.1);}
+.ai{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;
+  background:var(--glass);border:1px solid var(--stroke);
+  transition:transform .25s cubic-bezier(.2,1.3,.36,1),border-color .2s,background .2s;}
+.ai:hover{transform:scale(1.14);border-color:rgba(24,233,255,.55);background:rgba(146,67,246,.26);}
+.ai svg{width:16px;height:16px;stroke:#cfe0ff;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
+.ai .nm{font-size:7.5px;color:#93a4c4;letter-spacing:.2px;}
+.allapps .hd{position:absolute;top:56px;left:0;right:0;text-align:center;font-size:9px;letter-spacing:4px;color:rgba(170,185,220,.4);}
+
+/* ===== 多任务：同心层 ===== */
+.tasks{position:absolute;inset:0;z-index:106;background:rgba(4,5,11,.95);backdrop-filter:blur(20px);
+  opacity:0;pointer-events:none;transition:.3s;}
+.tasks.show{opacity:1;pointer-events:auto;}
+.tasks .hd{position:absolute;top:56px;left:0;right:0;text-align:center;font-size:9px;letter-spacing:4px;color:rgba(170,185,220,.4);}
+.task{position:absolute;left:50%;top:52%;border-radius:50%;transform:translate(-50%,-50%);
+  border:1px solid rgba(146,67,246,.22);cursor:pointer;
+  transition:border-color .25s,box-shadow .25s,transform .25s;}
+.task:hover{border-color:rgba(24,233,255,.6);box-shadow:0 0 40px rgba(146,67,246,.35);}
+.task .lab{position:absolute;left:50%;top:-30px;transform:translateX(-50%);white-space:nowrap;
+  font-size:10.5px;letter-spacing:1.4px;color:#9fb0d0;padding:4px 12px;border-radius:20px;
+  background:rgba(14,16,30,.9);border:1px solid rgba(146,67,246,.24);}
+.task .ring-l{position:absolute;inset:0;border-radius:50%;border-top:1px solid rgba(24,233,255,.35);}
+
+/* ===== 锁屏 ===== */
+.lock{position:absolute;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:radial-gradient(600px 600px at 50% 46%,#0d1024,#04050b 72%);
+  transition:opacity .45s,transform .45s;cursor:pointer;}
+.lock.off{opacity:0;transform:scale(1.06);pointer-events:none;}
+.lock .lt{font-size:56px;letter-spacing:8px;color:#eef4ff;font-variant-numeric:tabular-nums;font-weight:300;}
+.lock .ld{font-size:11px;letter-spacing:3.4px;color:#7c8aa8;margin-top:10px;}
+.lock .lq{width:78px;height:78px;border-radius:50%;border:1.6px solid var(--v);position:relative;margin-bottom:34px;
+  box-shadow:0 0 50px rgba(146,67,246,.45),inset 0 0 26px rgba(146,67,246,.18);}
+.lock .lq::after{content:"";position:absolute;right:-5px;bottom:3px;width:26px;height:3px;
+  background:var(--c);transform:rotate(-32deg);border-radius:2px;box-shadow:0 0 14px var(--c);}
+.lock .lring{position:absolute;top:50%;left:50%;width:280px;height:280px;margin:-140px 0 0 -140px;
+  border-radius:50%;border:1px solid rgba(146,67,246,.12);}
+.lock .lring::before{content:"";position:absolute;inset:-1px;border-radius:50%;
+  border:2px solid transparent;border-top-color:rgba(24,233,255,.6);animation:spin 9s linear infinite;}
+.lock .lhint{position:absolute;bottom:58px;font-size:10.5px;letter-spacing:2.6px;color:#5b6b88;
+  animation:pulse 2.6s ease-in-out infinite;}
+@keyframes pulse{50%{opacity:.3;}}
+.lock .lnode{position:absolute;top:52px;left:50%;transform:translateX(-50%);font-size:8.5px;
+  letter-spacing:4px;color:rgba(170,185,220,.4);}
+</style>
+</head>
+<body>
+
+<div class="stage-note">
+  <h1>QUIDDRE OS</h1>
+  <span class="k"><b>掌心环</b><br>手机上没有图标网格。拇指落点就是核心，应用沿弧展开，用完收回去。</span>
+  <span class="k"><b>节点轨道</b><br>底部不是 Dock，是一条拱形轨道，节点挂在弧上。</span>
+  <span class="k"><b>轨道矩阵</b><br>全部应用排成同心环，一圈圈往外，没有分页。</span>
+  <span class="k"><b>扫描通知</b><br>下拉不是抽屉，一道扫描线扫过，通知顺着线亮起来。</span>
+</div>
+
+<div class="phone" id="phone">
+  <div class="bg"><div class="grid"></div><div class="stars"></div><div class="aurora"></div></div>
+
+  <header class="railbar" id="railbar">
+    <span class="node"></span>
+    <span class="plate">QUIDDRE</span>
+    <span class="line"></span>
+    <span class="batt"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>
+    <span class="clk" id="clk">--:--</span>
+  </header>
+
+  <div class="core" id="core">
+    <div class="halo"></div>
+    <div class="halo2"></div>
+    <div class="hub"></div>
+    <div class="hintline">轻触展开</div>
+  </div>
+
+  <div class="orbit" id="orbit"></div>
+
+  <nav class="dock" id="dock">
+    <div class="arc"></div>
+    <div class="items" id="dockItems"></div>
+    <div class="sel"></div>
+  </nav>
+
+  <div class="scan" id="scan"></div>
+  <div class="notif" id="notif">
+    <div class="hd"><span>NOTIFICATIONS</span><span class="ln"></span></div>
+    <div class="nc"><div class="t">QUIDDRE 更新 · 刚刚</div><div class="m">轨道内核已就绪，v0.1.0 完成自检</div></div>
+    <div class="nc"><div class="t">天气 · 8 分钟前</div><div class="m">深圳 26° 多云，晚间有短时阵雨</div></div>
+    <div class="nc"><div class="t">电池 · 22 分钟前</div><div class="m">已进入节流模式，后台轨道降频</div></div>
+    <div class="nc"><div class="t">相册 · 1 小时前</div><div class="m">有 12 张新照片待整理</div></div>
+  </div>
+
+  <div class="win" id="win">
+    <div class="wbar"><span class="wt" id="wt">应用</span><span class="wc" id="wc"></span></div>
+    <div class="wbody" id="wbody"></div>
+  </div>
+
+  <div class="allapps" id="allapps">
+    <div class="hd">ORBIT MATRIX</div>
+    <div class="guide g1"></div>
+    <div class="guide g2"></div>
+    <div class="guide g3"></div>
+    <div class="center" id="allCenter"></div>
+  </div>
+
+  <div class="tasks" id="tasks">
+    <div class="hd">RING STACK</div>
+  </div>
+
+  <div class="lock" id="lock">
+    <div class="lnode">QUIDDRE OS</div>
+    <div class="lq"></div>
+    <div class="lt" id="lockTime">--:--</div>
+    <div class="ld" id="lockDate">--</div>
+    <div class="lring"></div>
+    <div class="lhint">轻触任意处解锁</div>
+  </div>
+</div>
+
+<script>
+/* ===== 图标 ===== */
+var ICONS = {
+  phone:'<path d="M6 3h3l2 5-2 1a11 11 0 0 0 6 6l1-2 5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2z"/>',
+  chat:'<path d="M4 5h16v10H9l-5 4z"/>',
+  camera:'<path d="M4 8h3l2-2h6l2 2h3v11H4z"/><circle cx="12" cy="13" r="3"/>',
+  image:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M4 18l5-5 4 4 3-3 4 4"/>',
+  music:'<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>',
+  video:'<rect x="3" y="6" width="12" height="12" rx="2"/><path d="M15 10l6-3v10l-6-3"/>',
+  globe:'<circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.6 2.6 2.6 13.4 0 16-2.6-2.6-2.6-13.4 0-16z"/>',
+  gear:'<circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2 2M16.4 16.4l2 2M18.4 5.6l-2 2M7.6 16.4l-2 2"/>',
+  folder:'<path d="M3 7h7l2 2h9v10H3z"/>',
+  clock:'<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/>',
+  cloud:'<path d="M7 18a4 4 0 1 1 1-7.9A5 5 0 0 1 18 11a3.5 3.5 0 0 1 0 7z"/>',
+  calendar:'<rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8"/><circle cx="9" cy="12" r=".8"/><circle cx="12" cy="12" r=".8"/><circle cx="15" cy="12" r=".8"/><circle cx="9" cy="16" r=".8"/><circle cx="12" cy="16" r=".8"/><circle cx="15" cy="16" r=".8"/>',
+  map:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
+  mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+  note:'<path d="M6 3h9l4 4v14H6z"/><path d="M9 9h7M9 13h7M9 17h4"/>',
+  mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 12a7 7 0 0 0 14 0M12 19v3"/>',
+  store:'<path d="M4 9h16l-1 11H5z"/><path d="M8 9V7a4 4 0 0 1 8 0v2"/>',
+  heart:'<path d="M12 20S4 15.5 4 10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 3.5C20 15.5 12 20 12 20z"/>',
+  wallet:'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M15 12h4"/>',
+  scan:'<path d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4"/>',
+  book:'<path d="M5 4h9a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M8 9h6M8 13h6"/>',
+  game:'<rect x="2" y="7" width="20" height="10" rx="5"/><path d="M8 12h2M9 11v2M15 11.6h.01M17 13.4h.01"/>',
+  grid:'<circle cx="6" cy="6" r="1.6"/><circle cx="12" cy="6" r="1.6"/><circle cx="18" cy="6" r="1.6"/><circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/><circle cx="6" cy="18" r="1.6"/><circle cx="12" cy="18" r="1.6"/><circle cx="18" cy="18" r="1.6"/>',
+  task:'<rect x="3" y="7" width="13" height="11" rx="2"/><rect x="8" y="4" width="13" height="11" rx="2"/>',
+  radio:'<circle cx="12" cy="12" r="2"/><path d="M4.5 12a7.5 7.5 0 0 1 15 0"/><path d="M7.5 12a4.5 4.5 0 0 1 9 0"/>',
+  backup:'<path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M20 4v4h-4"/>',
+  translate:'<rect x="3" y="4" width="9" height="9" rx="1.6"/><rect x="12" y="11" width="9" height="9" rx="1.6"/>',
+  cpu:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M10 3v3M14 3v3M10 18v3M14 18v3M3 10h3M3 14h3M18 10h3M18 14h3"/>'
+};
+
+function svg(k){
+  return '<svg viewBox="0 0 24 24">' + (ICONS[k] || ICONS.grid) + '</svg>';
+}
+function $(s){ return document.querySelector(s); }
+
+/* ===== 数据 ===== */
+var RINGAPPS = [
+  {n:'电话', i:'phone'},
+  {n:'信息', i:'chat'},
+  {n:'相机', i:'camera'},
+  {n:'相册', i:'image'},
+  {n:'音乐', i:'music'},
+  {n:'设置', i:'gear'}
+];
+
+var DOCKAPPS = [
+  {n:'电话', i:'phone', mid:false, run:true},
+  {n:'信息', i:'chat', mid:false, run:false},
+  {n:'全部', i:'grid', mid:true,  run:false},
+  {n:'相机', i:'camera', mid:false, run:false},
+  {n:'任务', i:'task', mid:false, run:true}
+];
+
+var MATRIX = [
+  ['天气','cloud'],['日历','calendar'],['文件','folder'],['时钟','clock'],['浏览器','globe'],['计算器','calc'],
+  ['地图','map'],['邮件','mail'],['笔记','note'],['录音','mic'],['商店','store'],['健康','heart'],
+  ['钱包','wallet'],['扫码','scan'],['阅读','book'],['游戏','game'],['电台','radio'],['备份','backup'],
+  ['翻译','translate'],['管家','cpu'],['视频','video'],['播客','mic'],['词典','book'],['遥控','scan']
+];
+
+var TASKS = [
+  {n:'相册', i:'image', d:250},
+  {n:'浏览器', i:'globe', d:360},
+  {n:'音乐', i:'music', d:470}
+];
+
+/* ===== 时钟 ===== */
+function tick(){
+  var d = new Date();
+  var hh = ('0'+d.getHours()).slice(-2), mm = ('0'+d.getMinutes()).slice(-2);
+  var t = hh + ':' + mm;
+  $('#clk').textContent = t;
+  $('#lockTime').textContent = t;
+  var w = ['周日','周一','周二','周三','周四','周五','周六'][d.getDay()];
+  $('#lockDate').textContent = (d.getMonth()+1) + '月' + d.getDate() + '日 · ' + w;
+}
+tick(); setInterval(tick, 10000);
+
+/* ===== 弧上节点 ===== */
+var CX = 195, CY = 588, R = 122;
+var orbit = $('#orbit');
+RINGAPPS.forEach(function(a, idx){
+  var ang = (30 + idx * 24) * Math.PI / 180;
+  var x = CX + R * Math.cos(ang);
+  var y = CY - R * Math.sin(ang);
+  var el = document.createElement('div');
+  el.className = 'oi';
+  el.innerHTML = svg(a.i) + '<span class="nm">' + a.n + '</span>';
+  el.style.left = (x - CX) + 'px';
+  el.style.top  = (y - CY) + 'px';
+  el.dataset.x = x; el.dataset.y = y; el.dataset.n = a.n;
+  el.addEventListener('click', function(){ openApp(a.n); });
+  orbit.appendChild(el);
+});
+
+function trail(x1, y1, x2, y2){
+  var dx = x2 - x1, dy = y2 - y1;
+  var len = Math.sqrt(dx*dx + dy*dy);
+  var ang = Math.atan2(dy, dx) * 180 / Math.PI;
+  var t = document.createElement('div');
+  t.className = 'trail';
+  t.style.left = x1 + 'px';
+  t.style.top = y1 + 'px';
+  t.style.width = len + 'px';
+  t.style.transform = 'rotate(' + ang + 'deg)';
+  $('#phone').appendChild(t);
+  setTimeout(function(){ t.remove(); }, 560);
+}
+
+/* ===== 核心 ===== */
+var core = $('#core');
+var orbitOpen = false;
+core.addEventListener('click', function(){
+  orbitOpen = !orbitOpen;
+  core.classList.toggle('open', orbitOpen);
+  orbit.classList.toggle('open', orbitOpen);
+  if (orbitOpen){
+    var nodes = orbit.querySelectorAll('.oi');
+    for (var i = 0; i < nodes.length; i++){
+      (function(el, i){
+        var x = +el.dataset.x, y = +el.dataset.y;
+        var dxx = x - CX, dyy = y - CY;
+        el.style.transform = 'translate(' + dxx + 'px,' + dyy + 'px)';
+        setTimeout(function(){ trail(CX, CY, x, y); }, 40 + i * 32);
+      })(nodes[i], i);
+    }
+  } else {
+    var ns = orbit.querySelectorAll('.oi');
+    for (var j = 0; j < ns.length; j++){ ns[j].style.transform = 'translate(0,0)'; }
+  }
+});
+
+/* ===== 拱形节点轨道 ===== */
+var dockItems = $('#dockItems');
+var UP = [16, 5, 0, 5, 16];
+DOCKAPPS.forEach(function(a, i){
+  var el = document.createElement('div');
+  el.className = 'di' + (a.mid ? ' mid' : '') + (a.run ? ' run' : '');
+  el.style.transform = 'translateY(-' + UP[i] + 'px)';
+  el.innerHTML = svg(a.i) + '<span class="dot"></span>';
+  el.addEventListener('mouseenter', function(){ el.style.transform = 'translateY(-' + (UP[i] + 8) + 'px) scale(1.08)'; });
+  el.addEventListener('mouseleave', function(){ el.style.transform = 'translateY(-' + UP[i] + 'px)'; });
+  el.addEventListener('click', function(){
+    if (a.mid){ openMatrix(); }
+    else if (a.n === '任务'){ openTasks(); }
+    else { openApp(a.n); }
+  });
+  dockItems.appendChild(el);
+});
+
+/* ===== 通知 ===== */
+var notifOpen = false;
+$('#railbar').addEventListener('click', function(e){
+  e.stopPropagation();
+  notifOpen = !notifOpen;
+  var sc = $('#scan');
+  $('#notif').classList.toggle('show', notifOpen);
+  if (notifOpen){
+    sc.classList.remove('go');
+    void sc.offsetWidth;
+    sc.classList.add('go');
+  }
+});
+$('#phone').addEventListener('click', function(e){
+  if (notifOpen && !e.target.closest('.notif') && !e.target.closest('.railbar')){
+    notifOpen = false; $('#notif').classList.remove('show');
+  }
+  if (orbitOpen && !e.target.closest('.core') && !e.target.closest('.oi')){
+    orbitOpen = false; core.classList.remove('open'); orbit.classList.remove('open');
+    var ns = orbit.querySelectorAll('.oi');
+    for (var j = 0; j < ns.length; j++){ ns[j].style.transform = 'translate(0,0)'; }
+  }
+});
+
+/* ===== 应用窗口 ===== */
+function bodyFor(name){
+  if (name === '设置'){
+    return '<div class="lead">SYSTEM · 轨道内核</div>' +
+      '<div class="card"><div class="k">Quiddre OS 0.1.0</div><div class="s">代号 origin · 基于 AOSP</div><div class="bar"><i></i></div></div>' +
+      '<div class="srow"><div><div class="k" style="font-size:13px;color:#d6e2f7">掌心环</div><div class="s">拇指落点展开应用</div></div><div class="gate on"></div></div>' +
+      '<div class="srow"><div><div class="k" style="font-size:13px;color:#d6e2f7">光轨</div><div class="s">展开时绘制轨迹</div></div><div class="gate on"></div></div>' +
+      '<div class="srow"><div><div class="k" style="font-size:13px;color:#d6e2f7">扫描通知</div><div class="s">下拉时扫描线扫过</div></div><div class="gate"></div></div>' +
+      '<div class="srow"><div><div class="k" style="font-size:13px;color:#d6e2f7">轨道矩阵</div><div class="s">全部应用同心排布</div></div><div class="gate on"></div></div>';
+  }
+  if (name === '相册'){
+    return '<div class="lead">ORBIT · 图库</div>' +
+      '<div class="card"><div class="k">今日 · 12 张</div><div class="s">按拍摄轨道自动分组</div></div>' +
+      '<div class="card"><div class="k">深圳 · 通天地</div><div class="s">最近一周 38 张</div></div>' +
+      '<div class="card"><div class="k">待整理</div><div class="s">截图 6 张，重复 2 组</div></div>';
+  }
+  return '<div class="lead">ORBIT · ' + name + '</div>' +
+    '<div class="card"><div class="k">轨道已连接</div><div class="s">这里是 ' + name + ' 的占位内容，原型阶段只验证布局与动效。</div></div>' +
+    '<div class="card"><div class="k">交互 · 点右上角关闭</div><div class="s">窗口从核心位置放大展开，关闭时缩回核心。</div></div>';
+}
+
+function openApp(name){
+  $('#wt').textContent = name;
+  $('#wbody').innerHTML = bodyFor(name);
+  var w = $('#win');
+  w.style.transformOrigin = '50% ' + (CY / 844 * 100) + '%';
+  w.classList.add('show');
+  if (orbitOpen){ orbitOpen = false; core.classList.remove('open'); orbit.classList.remove('open'); }
+}
+$('#wc').addEventListener('click', function(){
+  $('#win').classList.remove('show');
+});
+
+/* ===== 轨道矩阵 ===== */
+var matrixBuilt = false;
+function buildMatrix(){
+  if (matrixBuilt) return;
+  matrixBuilt = true;
+  var all = $('#allapps');
+  var cx = 195, cy = 422;
+  var rings = [{r:93, n:6}, {r:148, n:9}, {r:203, n:9}];
+  var k = 0;
+  rings.forEach(function(ring, ri){
+    for (var i = 0; i < ring.n; i++){
+      if (k >= MATRIX.length) return;
+      var a = MATRIX[k];
+      var ang = (-90 + i * (360 / ring.n) + ri * 16) * Math.PI / 180;
+      var x = cx + ring.r * Math.cos(ang);
+      var y = cy + ring.r * Math.sin(ang);
+      var el = document.createElement('div');
+      el.className = 'ai';
+      el.style.left = x + 'px';
+      el.style.top = y + 'px';
+      el.innerHTML = svg(a[1]) + '<span class="nm">' + a[0] + '</span>';
+      (function(nm){ el.addEventListener('click', function(){ openApp(nm); }); })(a[0]);
+      all.appendChild(el);
+      k++;
+    }
+  });
+}
+function openMatrix(){
+  buildMatrix();
+  $('#allapps').classList.add('show');
+}
+$('#allCenter').addEventListener('click', function(){ $('#allapps').classList.remove('show'); });
+
+/* ===== 多任务 ===== */
+var tasksBuilt = false;
+function buildTasks(){
+  if (tasksBuilt) return;
+  tasksBuilt = true;
+  var t = $('#tasks');
+  TASKS.forEach(function(a, i){
+    var d = document.createElement('div');
+    d.className = 'task';
+    d.style.width = a.d + 'px';
+    d.style.height = a.d + 'px';
+    d.style.background = 'radial-gradient(circle,rgba(146,67,246,' + (0.16 - i*0.04) + '),transparent 70%)';
+    d.innerHTML = '<div class="ring-l"></div><div class="lab">' + a.n + '</div>';
+    (function(nm){ d.addEventListener('click', function(){
+      $('#tasks').classList.remove('show');
+      openApp(nm);
+    }); })(a.n);
+    t.appendChild(d);
+  });
+}
+function openTasks(){
+  buildTasks();
+  $('#tasks').classList.add('show');
+}
+$('#tasks').addEventListener('click', function(e){
+  if (e.target.id === 'tasks') $('#tasks').classList.remove('show');
+});
+
+/* ===== 解锁 ===== */
+$('#lock').addEventListener('click', function(){
+  $('#lock').classList.add('off');
+});
+</script>
+</body>
+</html>
