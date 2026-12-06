@@ -1,0 +1,14 @@
+# 编译产物
+out/
+dist/
+*.img
+*.log
+
+# 生成的二进制资源，由 assets/make_branding.py 重建
+aosp/vendor/quiddre/branding/bootanimation/bootanimation.zip
+aosp/device/quiddre/quiddre_x86_64/overlay/frameworks/base/core/res/res/drawable-nodpi/*.webp
+assets/boot_preview.gif
+
+# 系统
+.DS_Store
+Thumbs.db

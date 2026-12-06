@@ -1,0 +1,52 @@
+# Quiddre OS
+
+基于 AOSP 的独立安卓系统。目标平台为 x86_64 虚拟设备，不绑定任何具体机型，编出来直接跑在模拟器或虚拟机里。
+
+## 定位
+
+Quiddre OS 是 AOSP 的定制发行版，不是从零写内核。它由四层构成：
+
+- 品牌层：开机动画、默认壁纸、系统字体、预装应用、`关于手机` 信息
+- 框架层：SystemUI、Settings、framework-res 的配色与控件风格
+- 桌面层：Quiddre Launcher，作为默认桌面
+- 交付层：release 签名、OTA 配置、编译脚本
+
+设备层不在本期范围内，因此没有机型适配的坑，也不受硬件限制。
+
+## 目录
+
+```
+aosp/device/quiddre/quiddre_x86_64/   产品配置（product makefile、BoardConfig、overlay）
+aosp/vendor/quiddre/branding/         品牌资源（开机动画、壁纸、字体）
+launcher/prototype/                   手机桌面原型（单文件 HTML，可直接打开）
+scripts/                              编译脚本、模拟器启动脚本
+docs/                                 路线图与说明
+assets/                               设计源图与资源生成脚本
+```
+
+## 版本
+
+0.1.0-dev，代码名 `origin`。
+
+## 构建
+
+编译需要一台 Linux 机器：
+
+- 磁盘 400G 以上（含 ccache 建议 600G）
+- 内存 32G 起，16G 需配 32G swap
+- Ubuntu 22.04 或更新，JDK 17
+
+```bash
+./scripts/build.sh init     # 拉源码，约 100G
+./scripts/build.sh build    # 编译，16 核约 2 小时
+```
+
+产物在 `out/target/product/quiddre_x86_64/`。
+
+## 运行
+
+```bash
+./scripts/run-emulator.sh
+```
+
+无需真机，直接以虚拟设备启动完整系统。

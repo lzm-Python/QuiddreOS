@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Quiddre OS 框架资源覆盖
+  只放 framework-res 中已存在的资源名，名字对不上会直接导致编译报错。
+  v0.1 先只覆盖壁纸与导航栏开关，配色与圆角等首次编译通过后再逐项加。
+-->
+<resources>
+
+    <!-- 保留下方导航栏，模拟器与虚拟机都需要 -->
+    <bool name="config_showNavigationBar">true</bool>
+
+    <!-- 导航栏采用三键布局，符合桌面端操作习惯 -->
+    <bool name="config_navBarInteractionMode">0</bool>
+
+</resources>

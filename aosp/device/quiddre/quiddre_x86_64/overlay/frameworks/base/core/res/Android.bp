@@ -1,0 +1,18 @@
+//
+// Quiddre OS 框架层资源覆盖
+// 通过 RRO（运行时资源覆盖）替换 framework-res 中的资源，
+// 不改源码、不破坏签名，可随系统版本独立更新。
+//
+
+package {
+    default_applicable_licenses: ["Android-Apache-2.0"],
+}
+
+runtime_resource_overlay {
+    name: "QuiddreFrameworksOverlay",
+    theme: "Quiddre",
+    certificate: "platform",
+    product_specific: true,
+    sdk_version: "current",
+    aaptflags: ["--no-resource-deduping"],
+}
