@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Quiddre OS 手机桌面</title>
+<title>Quiddre Mobile OS 手机桌面</title>
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
 <style>
 :root{
@@ -264,7 +264,7 @@ body{
 <body>
 
 <div class="stage-note">
-  <h1>QUIDDRE OS</h1>
+  <h1>Quiddre Mobile OS</h1>
   <span class="k"><b>掌心环</b><br>手机上没有图标网格。拇指落点就是核心，应用沿弧展开，用完收回去。</span>
   <span class="k"><b>节点轨道</b><br>底部不是 Dock，是一条拱形轨道，节点挂在弧上。</span>
   <span class="k"><b>轨道矩阵</b><br>全部应用排成同心环，一圈圈往外，没有分页。</span>
@@ -276,7 +276,7 @@ body{
 
   <header class="railbar" id="railbar">
     <span class="node"></span>
-    <span class="plate">QUIDDRE</span>
+    <span class="plate">QUIDDRE MOBILE</span>
     <span class="line"></span>
     <span class="batt"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>
     <span class="clk" id="clk">--:--</span>
@@ -324,7 +324,7 @@ body{
   </div>
 
   <div class="lock" id="lock">
-    <div class="lnode">QUIDDRE OS</div>
+    <div class="lnode">Quiddre Mobile OS</div>
     <div class="lq"></div>
     <div class="lt" id="lockTime">--:--</div>
     <div class="ld" id="lockDate">--</div>
@@ -515,12 +515,11 @@ $('#phone').addEventListener('click', function(e){
 function bodyFor(name){
   if (name === '设置'){
     return '<div class="lead">SYSTEM · 轨道内核</div>' +
-      '<div class="card"><div class="k">Quiddre OS 0.1.0</div><div class="s">代号 origin · 基于 AOSP</div><div class="bar"><i></i></div></div>' +
+      '<div class="card"><div class="k">Quiddre Mobile OS 0.1.0</div><div class="s">代号 origin · 基于 AOSP</div><div class="bar"><i></i></div></div>' +
       '<div class="srow"><div><div class="k" style="font-size:13px;color:#d6e2f7">掌心环</div><div class="s">拇指落点展开应用</div></div><div class="gate on"></div></div>' +
       '<div class="srow"><div><div class="k" style="font-size:13px;color:#d6e2f7">光轨</div><div class="s">展开时绘制轨迹</div></div><div class="gate on"></div></div>' +
       '<div class="srow"><div><div class="k" style="font-size:13px;color:#d6e2f7">扫描通知</div><div class="s">下拉时扫描线扫过</div></div><div class="gate"></div></div>' +
-      '<div class="srow"><div><div class="k" style="font-size:13px;color:#d6e2f7">轨道矩阵</div><div class="s">全部应用同心排布</div></div><div class="gate on"></div></div>' +
-      '<div class="lead" style="margin-top:16px;line-height:1.8;opacity:.6">© 2026 Quiddre (LZM). All Rights Reserved.<br>本软件为 Quiddre 生态系统的一部分，遵循开源协议，30年不闭源。</div>';
+      '<div class="srow"><div><div class="k" style="font-size:13px;color:#d6e2f7">轨道矩阵</div><div class="s">全部应用同心排布</div></div><div class="gate on"></div></div>';
   }
   if (name === '相册'){
     return '<div class="lead">ORBIT · 图库</div>' +
@@ -611,5 +610,9 @@ $('#lock').addEventListener('click', function(){
   $('#lock').classList.add('off');
 });
 </script>
+<!-- Quiddre 版权声明 -->
+<div id="quiddre-copyright" style="position:fixed;left:0;right:0;bottom:0;z-index:9999;padding:5px 10px 6px;background:rgba(12,12,14,.78);color:#e8e8ea;font:11px/1.55 -apple-system,'Segoe UI','Microsoft YaHei',sans-serif;text-align:center;letter-spacing:.2px;pointer-events:none;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);">
+© 2026 Quiddre (LZM). All Rights Reserved.<br>本软件为 Quiddre 生态系统的一部分，遵循开源协议，30年不闭源。
+</div>
 </body>
 </html>
