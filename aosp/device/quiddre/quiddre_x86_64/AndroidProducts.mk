@@ -1,5 +1,5 @@
 #
-# Quiddre OS - 产品清单
+# Quiddre Mobile OS - 产品清单
 #
 
 PRODUCT_MAKEFILES := \

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Quiddre OS 编译脚本
+# Quiddre Mobile OS 编译脚本
 # 在 Linux 机器上执行，支持 init / sync / build / package 四个子命令
 #
 set -euo pipefail

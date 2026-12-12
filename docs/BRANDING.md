@@ -1,13 +1,22 @@
-# Quiddre OS 品牌规范 v0.1
+# Quiddre Mobile OS 品牌规范 v0.2
 
 ## 命名
 
-- 系统名：Quiddre OS
+- 系统名：Quiddre Mobile OS（2026-12-12 正式定名，旧名 Quiddre OS 停用）
+- 全大写标识：QUIDDRE MOBILE OS
+- 品牌简称：Quiddre Mobile
 - 系统代号：origin（首个开发代号）
 - 版本：0.1.0-dev
-- AOSP 产品名：quiddre_x86_64
+- AOSP 产品名：quiddre_x86_64（技术标识，不随品牌名变动）
 - Launcher 包名：com.quiddre.launcher
+- 厂商名：Quiddre
 - 品牌标识：Q 字标，圆环加斜尾
+
+## 命名使用规则
+
+- 界面、文档、宣传物料一律写全称 Quiddre Mobile OS；空间受限时用简称 Quiddre Mobile，不缩写为 QMOS。
+- 技术标识符（产品目标、包名、目录名、脚本变量）保持 `quiddre` 前缀，不跟随显示名改动。
+- 旧名 Quiddre OS 不再出现在任何新产出的文案、界面与注释中。
 
 ## 色彩
 

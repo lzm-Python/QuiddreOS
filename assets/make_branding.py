@@ -1,4 +1,4 @@
-"""Quiddre OS 品牌资源生成：开机动画与默认壁纸"""
+"""Quiddre Mobile OS 品牌资源生成：开机动画与默认壁纸"""
 import io
 import os
 import zipfile

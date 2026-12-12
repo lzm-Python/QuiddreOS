@@ -1,10 +1,12 @@
-# Quiddre OS
+# Quiddre Mobile OS
 
 基于 AOSP 的独立安卓系统。目标平台为 x86_64 虚拟设备，不绑定任何具体机型，编出来直接跑在模拟器或虚拟机里。
 
+系统正式名称 **Quiddre Mobile OS**，2026-12-12 由原「Quiddre OS」更名。品牌简称 Quiddre Mobile，代码与标识符沿用 `quiddre`。
+
 ## 定位
 
-Quiddre OS 是 AOSP 的定制发行版，不是从零写内核。它由四层构成：
+Quiddre Mobile OS 是 AOSP 的定制发行版，不是从零写内核。它由四层构成：
 
 - 品牌层：开机动画、默认壁纸、系统字体、预装应用、`关于手机` 信息
 - 框架层：SystemUI、Settings、framework-res 的配色与控件风格
@@ -18,11 +20,24 @@ Quiddre OS 是 AOSP 的定制发行版，不是从零写内核。它由四层构
 ```
 aosp/device/quiddre/quiddre_x86_64/   产品配置（product makefile、BoardConfig、overlay）
 aosp/vendor/quiddre/branding/         品牌资源（开机动画、壁纸、字体）
-launcher/prototype/                   手机桌面原型（单文件 HTML，可直接打开）
+launcher/prototype/                   掌心环桌面原型（单文件 HTML，可直接打开）
 scripts/                              编译脚本、模拟器启动脚本
-docs/                                 路线图与说明
+docs/                                 路线图、品牌规范、设计说明
 assets/                               设计源图与资源生成脚本
 ```
+
+## 命名约定
+
+对外显示一律用 Quiddre Mobile OS 全称。技术标识符不跟着改，避免牵动构建路径与历史包：
+
+| 用途 | 值 |
+| --- | --- |
+| 系统显示名 | Quiddre Mobile OS |
+| 全大写标识 | QUIDDRE MOBILE OS |
+| 品牌简称 | Quiddre Mobile |
+| AOSP 产品目标 | quiddre_x86_64 |
+| 厂商名 | Quiddre |
+| 包名前缀 | com.quiddre |
 
 ## 版本
 

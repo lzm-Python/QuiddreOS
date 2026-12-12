@@ -1,4 +1,4 @@
-# Quiddre OS 路线图
+# Quiddre Mobile OS 路线图
 
 ## M0 底座（当前）
 
@@ -8,9 +8,9 @@
 
 ## M1 品牌层
 
-用 Quiddre 的视觉替换掉 AOSP 的原生外观：开机动画、默认壁纸、系统字体、启动音效、关于手机页的机型与版本号。
+用 Quiddre Mobile OS 的视觉替换掉 AOSP 的原生外观：开机动画、默认壁纸、系统字体、启动音效、关于手机页的机型与版本号。
 
-产物：开机画面和锁屏一眼能认出是 Quiddre OS。
+产物：开机画面和锁屏一眼能认出是 Quiddre Mobile OS。
 
 ## M2 桌面层
 

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Quiddre OS 框架资源覆盖
+  Quiddre Mobile OS 框架资源覆盖
   只放 framework-res 中已存在的资源名，名字对不上会直接导致编译报错。
   v0.1 先只覆盖壁纸与导航栏开关，配色与圆角等首次编译通过后再逐项加。
 -->

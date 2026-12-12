@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Quiddre OS 模拟器启动脚本
+# Quiddre Mobile OS 模拟器启动脚本
 # 用编译产物直接启动完整系统，不依赖任何真机
 #
 set -euo pipefail
@@ -19,7 +19,7 @@ if [ ! -d "$HOME/.android/avd/$AVD.avd" ]; then
     echo no | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd -n "$AVD" -k "system-images;android-35;default;x86_64" --device pixel_6 || true
 fi
 
-echo "启动 Quiddre OS，内存 ${MEM}M"
+echo "启动 Quiddre Mobile OS，内存 ${MEM}M"
 exec "$EMULATOR" -avd "$AVD" \
     -sysdir "$PRODUCT_OUT" \
     -kernel "$PRODUCT_OUT/kernel" \
